@@ -80,7 +80,7 @@ eks= {
     subnet_ids = ["subnet-0140cdff0ddb3d2bf","subnet-0f57d136113c7abae"]
     node_groups ={
       one = {
-        min_node = 1
+        min_node = 2
         max_node = 10     
       }
     }
