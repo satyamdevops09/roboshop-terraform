@@ -26,5 +26,12 @@ resource "helm_release" "external-dns" {
   namespace  = "tools"
   create_namespace = true
   upgrade_install = true
-  
+  set {
+    name  = "policy"
+    value = "sync"
+  }
+  set {
+    name  = "provider.name"
+    value = "aws"
+  }
 }
