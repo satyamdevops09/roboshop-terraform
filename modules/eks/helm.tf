@@ -16,3 +16,14 @@ resource "helm_release" "nginx_ingress" {
   values     = [file("${path.module}/helm-values/ingress.yml")]
 
 }
+
+resource "helm_release" "external-dns" {
+  depends_on = [null_resource.kubeconfig]
+  name       = "external-dns"
+  repository = "https://kubernetes-sigs.github.io/external-dns/"
+  chart      = "external-dns"
+  namespace  = "tools"
+  create_namespace = true
+
+
+}
