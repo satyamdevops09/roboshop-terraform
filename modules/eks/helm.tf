@@ -12,6 +12,7 @@ resource "helm_release" "nginx_ingress" {
   chart      = "ingress-nginx"
   namespace  = "tools"
   create_namespace = true
+  upgrade_install = true
   values     = [file("${path.module}/helm-values/ingress.yml")]
 
 }
