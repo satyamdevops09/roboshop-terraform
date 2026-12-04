@@ -22,8 +22,9 @@ resource "helm_release" "external-dns" {
   name       = "external-dns"
   repository = "https://kubernetes-sigs.github.io/external-dns/"
   chart      = "external-dns"
+  version    = "1.24.0"
   namespace  = "tools"
   create_namespace = true
-
-
+  upgrade_install = true
+  
 }
