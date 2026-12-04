@@ -97,15 +97,14 @@ eks= {
       }
     }
      addons = {
-      name = "vpc-cni"
-      config = {
-        "enableNetworkPolicy" : "true",
-        "nodeAgent" : {
-          "enablePolicyEventLogs" : "true"
+       "vpc-cni" = {
+         config = {
+           "enableNetworkPolicy" : "true",
+           "nodeAgent" : {
+             "enablePolicyEventLogs" : "true"
+           }
         }
       }
-      
-      
      }
 }
 }
