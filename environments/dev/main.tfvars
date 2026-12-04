@@ -106,7 +106,7 @@ eks= {
         }
       }
      }
-     eks-pod-identity-agent={
+     "eks-pod-identity-agent"={
       config = {}
               
      }
