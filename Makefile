@@ -14,6 +14,10 @@ dev-plan: ## Dev plan
 
 
 dev-apply: dev-init ## Dev apply
+	terraform apply -target='module.eks["main"].aws_eks_access_policy_association.main' -var-file=./environments/dev/main.tfvars -auto-approve -var token=$(token)
+	aws eks wait cluster-active --name dev --region us-east-1
+	aws eks update-kubeconfig --name dev --region us-east-1
+	@for i in $$(seq 1 60); do kubectl cluster-info >/dev/null 2>&1 && exit 0; sleep 10; done; kubectl cluster-info
 	terraform apply -var-file=./environments/dev/main.tfvars -auto-approve -var token=$(token)
 
 dev-destroy: dev-init ## Dev destroy
