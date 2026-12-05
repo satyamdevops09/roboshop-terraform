@@ -1,29 +1,22 @@
-provider "helm" {
-  kubernetes {
-    host                   = aws_eks_cluster.main.endpoint
-    cluster_ca_certificate = base64decode(aws_eks_cluster.main.certificate_authority[0].data)
-
-    exec {
-      api_version = "client.authentication.k8s.io/v1beta1"
-      command     = "aws"
-      args = [
-        "eks",
-        "get-token",
-        "--cluster-name",
-        aws_eks_cluster.main.name,
-        "--region",
-        "us-east-1"
-      ]
-    }
-  }
-}
-
-resource "helm_release" "nginx_ingress" {
+resource "null_resource" "kubeconfig" {
   depends_on = [
     aws_eks_node_group.main,
-    aws_eks_access_entry.access,
     aws_eks_access_policy_association.main
   ]
+  provisioner "local-exec" {
+    command = <<-EOT
+      aws eks update-kubeconfig --name ${var.env} --region us-east-1 &&
+      for i in $(seq 1 60); do
+        kubectl cluster-info >/dev/null 2>&1 && exit 0
+        sleep 10
+      done
+      kubectl cluster-info
+      exit 1
+    EOT
+  }
+}
+resource "helm_release" "nginx_ingress" {
+  depends_on = [null_resource.kubeconfig]
   name       = "ingress-nginx"
   repository = "https://kubernetes.github.io/ingress-nginx"
   chart      = "ingress-nginx"
@@ -35,11 +28,7 @@ resource "helm_release" "nginx_ingress" {
 }
 
 resource "helm_release" "external-dns" {
-  depends_on = [
-    aws_eks_node_group.main,
-    aws_eks_access_entry.access,
-    aws_eks_access_policy_association.main
-  ]
+  depends_on = [null_resource.kubeconfig]
   name       = "external-dns"
   repository = "https://kubernetes-sigs.github.io/external-dns/"
   chart      = "external-dns"
