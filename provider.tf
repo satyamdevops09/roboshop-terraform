@@ -22,9 +22,3 @@ provider "vault" {
   address = "http://vault-internal.sdevops09.shop:8200"
   token = var.token
 }
-
-provider "helm" {
-  kubernetes {
-    config_path = "~/.kube/config"
-  }
-}
