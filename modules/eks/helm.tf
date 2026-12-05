@@ -6,7 +6,10 @@ resource "null_resource" "kubeconfig" {
   
 }
 resource "helm_release" "nginx_ingress" {
-  depends_on = [null_resource.kubeconfig]
+  depends_on = [
+    null_resource.kubeconfig,
+    aws_eks_access_policy_association.main
+  ]
   name       = "ingress-nginx"
   repository = "https://kubernetes.github.io/ingress-nginx"
   chart      = "ingress-nginx"
@@ -18,7 +21,10 @@ resource "helm_release" "nginx_ingress" {
 }
 
 resource "helm_release" "external-dns" {
-  depends_on = [null_resource.kubeconfig]
+  depends_on = [
+    null_resource.kubeconfig,
+    aws_eks_access_policy_association.main
+  ]
   name       = "external-dns"
   repository = "https://kubernetes-sigs.github.io/external-dns/"
   chart      = "external-dns"
