@@ -1,19 +1,9 @@
 resource "null_resource" "kubeconfig" {
-  depends_on = [
-    aws_eks_node_group.main,
-    aws_eks_access_policy_association.main
-  ]
+  depends_on = [aws_eks_node_group.main]
   provisioner "local-exec" {
-    command = <<-EOT
-      aws eks update-kubeconfig --name ${var.env} --region us-east-1 &&
-      for i in $(seq 1 60); do
-        kubectl cluster-info >/dev/null 2>&1 && exit 0
-        sleep 10
-      done
-      kubectl cluster-info
-      exit 1
-    EOT
+    command = "aws eks update-kubeconfig --name ${var.env}"
   }
+  
 }
 resource "helm_release" "nginx_ingress" {
   depends_on = [null_resource.kubeconfig]
