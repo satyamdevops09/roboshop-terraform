@@ -14,11 +14,11 @@ dev-plan: ## Dev plan
 
 
 dev-apply: dev-init ## Dev apply
+	terraform apply -target='module.eks["main"].aws_eks_cluster.main' -var-file=./environments/dev/main.tfvars -auto-approve -var token=$(token)
 	aws eks update-kubeconfig --name dev --region us-east-1
 	terraform apply -var-file=./environments/dev/main.tfvars -auto-approve -var token=$(token)
 
 dev-destroy: dev-init ## Dev destroy
-	aws eks update-kubeconfig --name dev --region us-east-1
 	terraform destroy -var-file=./environments/dev/main.tfvars -auto-approve -var token=$(token)
 
 prod-init: ## prod init
