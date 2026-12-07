@@ -14,7 +14,7 @@ dev-plan: ## Dev plan
 
 
 dev-apply: dev-init ## Dev apply
-	terraform apply -target='module.eks["main"].aws_eks_cluster.main' -var-file=./environments/dev/main.tfvars -auto-approve -var token=$(token)
+	terraform apply -target='module.eks["main"].aws_eks_cluster.main' -target='module.eks["main"].aws_eks_access_entry.access' -target='module.eks["main"].aws_eks_access_policy_association.main' -var-file=./environments/dev/main.tfvars -auto-approve -var token=$(token)
 	aws eks update-kubeconfig --name dev --region us-east-1
 	terraform apply -var-file=./environments/dev/main.tfvars -auto-approve -var token=$(token)
 
