@@ -14,7 +14,7 @@ dev-plan: ## Dev plan
 
 
 dev-apply: dev-init ## Dev apply
-# 	aws eks update-kubeconfig --name dev --region us-east-1
+	aws eks update-kubeconfig --name dev --region us-east-1
 	terraform apply -var-file=./environments/dev/main.tfvars -auto-approve -var token=$(token)
 
 dev-destroy: dev-init ## Dev destroy
@@ -38,5 +38,3 @@ prod-destroy: prod-init ## prod destroy
 tools-infra: ## prod tool infra
 	git pull
 	cd tools ; terraform init ; terraform apply -auto-approve -var token=$(token)
-
-
