@@ -107,9 +107,7 @@ eks= {
       }
      
      eks-pod-identity-agent = {
-       config = {
-         "enableProfile" : "true"
-       }
+       config={}
      }
     }
 }
