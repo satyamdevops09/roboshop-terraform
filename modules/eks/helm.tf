@@ -43,3 +43,17 @@ resource "helm_release" "external-dns" {
     }
   ]
 }
+
+resource "helm_release" "argo_cd" {
+  depends_on = [
+    null_resource.kubeconfig,
+    aws_eks_access_policy_association.main
+  ]
+  name       = "argo-cd"
+  repository = "https://argoproj.github.io/argo-helm"
+  chart      = "argo-cd"
+  version    = "5.0.0"
+  namespace  = "tools"
+  create_namespace = true
+  upgrade_install = true
+}
