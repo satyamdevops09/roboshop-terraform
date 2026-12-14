@@ -61,7 +61,7 @@ resource "helm_release" "argo_cd" {
   set = [
     {
       name  = "global.domain"
-      value = "argocd.${var.env}.sdevops09.shop."
+      value = "argocd-${var.env}.sdevops09.shop."
     }
   
    
