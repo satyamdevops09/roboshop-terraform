@@ -56,4 +56,12 @@ resource "helm_release" "argo_cd" {
   namespace  = "tools"
   create_namespace = true
   upgrade_install = true
+
+  set = [
+    {
+      name  = "global.domain"
+      value = "argo.${var.env}.rdevops.online"
+    }
+   
+  ]
 }
