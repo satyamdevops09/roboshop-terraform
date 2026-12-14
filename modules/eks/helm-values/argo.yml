@@ -2,3 +2,7 @@ server:
   ingress:
     enabled: true
     ingressClassName: nginx
+
+config:
+  params:
+    server.insecure: true
