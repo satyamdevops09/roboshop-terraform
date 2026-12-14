@@ -61,7 +61,12 @@ resource "helm_release" "argo_cd" {
     {
       name  = "global.domain"
       value = "argo.${var.env}.rdevops.online"
+    },
+    {
+      name  = "server.ingress.enabled"
+      value = "true"
     }
+   
    
   ]
 }
