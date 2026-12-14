@@ -47,7 +47,7 @@ resource "helm_release" "external-dns" {
 resource "helm_release" "argo_cd" {
   depends_on = [
     null_resource.kubeconfig,
-    aws_eks_access_policy_association.main
+    helm_release.nginx_ingress
   ]
   name       = "argo-cd"
   repository = "https://argoproj.github.io/argo-helm"
