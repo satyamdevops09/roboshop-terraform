@@ -55,8 +55,8 @@ resource "helm_release" "argocd" {
   version    = "5.0.0"
   namespace  = "tools"
   create_namespace = true
-  values     = [file("${path.module}/helm-values/argo.yml")]
   upgrade_install = true
+  values     = [file("${path.module}/helm-values/argo.yml")]
 
   set = [
     {
