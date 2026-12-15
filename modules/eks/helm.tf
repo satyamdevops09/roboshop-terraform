@@ -59,18 +59,15 @@ resource "helm_release" "argocd" {
   namespace  = "tools"
   create_namespace = true
   upgrade_install = true
-#   values     = [file("${path.module}/helm-values/argo.yml")]
+  values     = [file("${path.module}/helm-values/argo.yml")]
 
   set = [
     {
       name  = "global.domain"
       value = "argocd-${var.env}.sdevops09.shop"
-    },
-    
-    {
-      name  = "server.ingress.enabled"
-      value = "true"
     }
+    
+   
   
    
    
