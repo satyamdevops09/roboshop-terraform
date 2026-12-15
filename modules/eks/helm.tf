@@ -20,6 +20,7 @@ resource "helm_release" "nginx_ingress" {
   namespace  = "tools"
   create_namespace = true
   upgrade_install = true
+  timeout    = 900
   values     = [file("${path.module}/helm-values/ingress.yml")]
 
 }
