@@ -61,14 +61,14 @@ resource "helm_release" "argocd" {
   upgrade_install = true
 #   values     = [file("${path.module}/helm-values/argo.yml")]
 
-#   set = [
-#     {
-#       name  = "global.domain"
-#       value = "argocd-${var.env}.sdevops09.shop"
-#     }
+  set = [
+    {
+      name  = "global.domain"
+      value = "argocd-${var.env}.sdevops09.shop"
+    }
     
   
    
    
-#   ]
+  ]
 }
