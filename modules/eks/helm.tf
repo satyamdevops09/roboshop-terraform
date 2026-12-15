@@ -44,27 +44,28 @@ resource "helm_release" "external-dns" {
   ]
 }
 
-resource "helm_release" "argocd" {
-  depends_on = [
-    null_resource.kubeconfig,
-    helm_release.nginx_ingress
-  ]
-  name       = "argo-cd"
-  repository = "https://argoproj.github.io/argo-helm"
-  chart      = "argo-cd"
-  version    = "5.0.0"
-  namespace  = "tools"
-  create_namespace = true
-  upgrade_install = true
-  values     = [file("${path.module}/helm-values/argo.yml")]
+# resource "helm_release" "argocd" {
+#   depends_on = [
+#     null_resource.kubeconfig,
+#     helm_release.nginx_ingress
+#   ]
+#   name       = "argo-cd"
+#   repository = "https://argoproj.github.io/argo-helm"
+#   chart      = "argo-cd"
+#   version    = "5.0.0"
+#   namespace  = "tools"
+#   create_namespace = true
+#   upgrade_install = true
+#   values     = [file("${path.module}/helm-values/argo.yml")]
 
-  set = [
-    {
-      name  = "global.domain"
-      value = "argocd-${var.env}.sdevops09.shop"
-    }
+#   set = [
+#     {
+#       name  = "global.domain"
+#       value = "argocd-${var.env}.sdevops09.shop"
+#     }
+    
   
    
    
-  ]
-}
+#   ]
+# }
