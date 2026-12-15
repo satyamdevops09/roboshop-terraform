@@ -3,6 +3,6 @@ server:
     enabled: true
     ingressClassName: nginx
 
-config:
+configs:
   params:
     server.insecure: true
