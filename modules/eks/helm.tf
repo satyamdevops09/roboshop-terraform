@@ -1,5 +1,9 @@
 resource "null_resource" "kubeconfig" {
   depends_on = [aws_eks_node_group.main]
+
+  triggers = {
+    always =timestamp()
+  }
   provisioner "local-exec" {
     command = "aws eks update-kubeconfig --name ${var.env}"
   }
@@ -44,18 +48,17 @@ resource "helm_release" "external-dns" {
   ]
 }
 
-# resource "helm_release" "argocd" {
-#   depends_on = [
-#     null_resource.kubeconfig,
-#     helm_release.nginx_ingress
-#   ]
-#   name       = "argo-cd"
-#   repository = "https://argoproj.github.io/argo-helm"
-#   chart      = "argo-cd"
-#   version    = "5.0.0"
-#   namespace  = "tools"
-#   create_namespace = true
-#   upgrade_install = true
+resource "helm_release" "argocd" {
+  depends_on = [
+    null_resource.kubeconfig,
+    helm_release.nginx_ingress
+  ]
+  name       = "argo-cd"
+  repository = "https://argoproj.github.io/argo-helm"
+  chart      = "argo-cd"
+  namespace  = "tools"
+  create_namespace = true
+  upgrade_install = true
 #   values     = [file("${path.module}/helm-values/argo.yml")]
 
 #   set = [
@@ -68,4 +71,4 @@ resource "helm_release" "external-dns" {
    
    
 #   ]
-# }
+}
