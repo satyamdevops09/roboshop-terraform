@@ -65,8 +65,12 @@ resource "helm_release" "argocd" {
     {
       name  = "global.domain"
       value = "argocd-${var.env}.sdevops09.shop"
-    }
+    },
     
+    {
+      name  = "server.ingress.enabled"
+      value = "true"
+    }
   
    
    
