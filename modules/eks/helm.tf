@@ -90,7 +90,7 @@ resource "helm_release" "external-secrets" {
 
 }
 
-resource "helm_release" "external-secrets-store" {
+resource "null_resource" "external-secrets-store" {
 depends_on = [ helm_release.external-secrets ]
 
   provisioner "local-exec" {
