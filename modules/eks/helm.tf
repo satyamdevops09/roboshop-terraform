@@ -103,7 +103,7 @@ metadata:
   namespace: tools
 data:
   token: ${base64encode(var.vault_token)}
-EOK
+EOF
 TFEOF
   }   
   
