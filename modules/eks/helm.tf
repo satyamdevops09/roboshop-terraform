@@ -104,7 +104,7 @@ metadata:
 data:
   token: ${base64encode(var.vault_token)}
 ---
-apiVersion: external-secrets.io/v1beta1
+apiVersion: external-secrets.io/v1
 kind: ClusterSecretStore
 metadata:
   name: vault-backend
