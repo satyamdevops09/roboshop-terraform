@@ -12,7 +12,8 @@ resource "null_resource" "kubeconfig" {
 resource "helm_release" "nginx_ingress" {
   depends_on = [
     null_resource.kubeconfig,
-    aws_eks_access_policy_association.main
+    aws_eks_access_policy_association.main,
+    aws_iam_role_policy.cluster_load_balancer_describe
   ]
   name       = "ingress-nginx"
   repository = "https://kubernetes.github.io/ingress-nginx"

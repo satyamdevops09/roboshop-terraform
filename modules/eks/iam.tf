@@ -40,6 +40,22 @@ resource "aws_iam_role_policy_attachment" "cluster_AmazonEKSLoadBalancingPolicy"
   role       = aws_iam_role.cluster.name
 }
 
+resource "aws_iam_role_policy" "cluster_load_balancer_describe" {
+  name = "${var.env}-cluster-load-balancer-describe"
+  role = aws_iam_role.cluster.id
+
+  policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [
+      {
+        Effect   = "Allow"
+        Action   = ["elasticloadbalancing:DescribeLoadBalancers"]
+        Resource = "*"
+      }
+    ]
+  })
+}
+
 resource "aws_iam_role_policy_attachment" "cluster_AmazonEKSNetworkingPolicy" {
   policy_arn = "arn:aws:iam::aws:policy/AmazonEKSNetworkingPolicy"
   role       = aws_iam_role.cluster.name
