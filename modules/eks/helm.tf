@@ -89,3 +89,22 @@ resource "helm_release" "external-secrets" {
   upgrade_install = true
 
 }
+
+resource "helm_release" "external-secrets-store" {
+depends_on = [ helm_release.external-secrets ]
+
+  provisioner "local-exec" {
+    command = <<EOF
+kubectl apply -f - <<EOF
+apiVersion: v1
+kind: Secret
+metadata:
+  name: vault-token
+  namespace: tools
+data:
+  token: ${base64encode(var.vault_token)}
+EOK
+EOF
+  }   
+  
+}
