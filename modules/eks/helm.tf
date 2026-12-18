@@ -94,7 +94,7 @@ resource "null_resource" "external-secrets-store" {
 depends_on = [ helm_release.external-secrets ]
 
   provisioner "local-exec" {
-    command = <<EOF
+    command = <<TFEOF
 kubectl apply -f - <<EOF
 apiVersion: v1
 kind: Secret
@@ -104,7 +104,7 @@ metadata:
 data:
   token: ${base64encode(var.vault_token)}
 EOK
-EOF
+TFEOF
   }   
   
 }
