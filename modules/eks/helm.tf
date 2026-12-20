@@ -61,6 +61,9 @@ resource "helm_release" "argocd" {
   namespace  = "tools"
   create_namespace = true
   upgrade_install = true
+  wait             = false
+  wait_for_jobs    = false
+  timeout          = 300
   values     = [file("${path.module}/helm-values/argo.yml")]
 
   set = [
