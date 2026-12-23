@@ -7,6 +7,6 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Terraform Destroy
-        run: make dev-destroy token=${vault_token}
+        run: make dev-destroy token="${VAULT_TOKEN}"
         env:
-          vault_token: ${{ secrets.VAULT_TOKEN }}
+          VAULT_TOKEN: ${{ secrets.VAULT_TOKEN }}
