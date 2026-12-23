@@ -2,4 +2,5 @@ prometheus:
 ingress:
   enabled: true
   ingressClassName: "nginx"
-  
+  hosts:
+    - prometheus-${environment}.sdevops09.shop
