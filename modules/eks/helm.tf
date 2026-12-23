@@ -152,6 +152,10 @@ resource "helm_release" "prometheus" {
   chart      = "kube-prometheus-stack"
   namespace  = "tools"
   create_namespace = true
+  timeout           = 900
+  wait              = false
+  wait_for_jobs     = false
+  cleanup_on_fail   = true
   values = [
     templatefile("${path.module}/helm-values/kube-stack.yml", {
       environment = var.env
