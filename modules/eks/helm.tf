@@ -154,15 +154,14 @@ resource "helm_release" "prometheus" {
   create_namespace = true
   values     = [file("${path.module}/helm-values/kube-stack.yml")]
 
-   set = [
-    {
+   set = {
       name  = "prometheus.ingress.hosts"
-      value = "prometheus-${var.env}.sdevops09.shop"
+      value = ["prometheus-${var.env}.sdevops09.shop"]
     }
     
    
   
    
    
-  ]
+  
 }
