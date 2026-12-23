@@ -141,7 +141,7 @@ TFEOF
   
 }
 
-#prometheus
+# prometheus
 resource "helm_release" "prometheus" {
   depends_on = [
     null_resource.kubeconfig,
