@@ -140,3 +140,16 @@ TFEOF
   }   
   
 }
+
+#prometheus
+resource "helm_release" "prometheus" {
+  depends_on = [
+    null_resource.kubeconfig,
+    helm_release.nginx_ingress
+  ]
+  name       = "kube-prometheus-stack"
+  repository = "oci://ghcr.io/prometheus-community/charts/kube-prometheus-stack"
+  chart      = "kube-prometheus-stack"
+  namespace  = "tools"
+  create_namespace = true
+}
