@@ -6,7 +6,15 @@ jobs:
     runs-on: self-hosted
     steps:
       - uses: actions/checkout@v4
-      - name: Terraform Destroy
+      - name: Terraform Helm Destroy
+        run: |
+          cd helm-charts
+          make dev-destroy token="${VAULT_TOKEN}"
+        env:
+          VAULT_TOKEN: ${{ secrets.VAULT_TOKEN }}
+
+      - name: Terraform Infra Destroy
         run: make dev-destroy token="${VAULT_TOKEN}"
         env:
           VAULT_TOKEN: ${{ secrets.VAULT_TOKEN }}
+
