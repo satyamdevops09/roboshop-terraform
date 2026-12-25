@@ -96,7 +96,7 @@ resource "helm_release" "external-secrets" {
   namespace  = "tools"
   create_namespace = true
   upgrade_install = true
-  wait             = false
+  wait             = true
   wait_for_jobs    = false
   timeout          = 300
 
@@ -107,6 +107,7 @@ depends_on = [ helm_release.external-secrets ]
 
   provisioner "local-exec" {
     command = <<TFEOF
+kubectl wait --for=jsonpath='{.subsets[*].addresses[*].ip}' endpoints/external-secrets-webhook -n tools --timeout=300s
 kubectl apply -f - <<EOF
 apiVersion: v1
 kind: Secret
