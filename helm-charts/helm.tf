@@ -10,9 +10,7 @@ resource "null_resource" "kubeconfig" {
 }
 resource "helm_release" "nginx_ingress" {
   depends_on = [
-    null_resource.kubeconfig,
-    aws_eks_access_policy_association.main,
-    aws_iam_role_policy.cluster_load_balancer_describe
+    null_resource.kubeconfig
   ]
   name       = "ingress-nginx"
   repository = "https://kubernetes.github.io/ingress-nginx"
@@ -29,8 +27,7 @@ resource "helm_release" "nginx_ingress" {
 
 resource "helm_release" "external-dns" {
   depends_on = [
-    null_resource.kubeconfig,
-    aws_eks_access_policy_association.main
+    null_resource.kubeconfig
   ]
   name       = "external-dns"
   repository = "https://kubernetes-sigs.github.io/external-dns/"
@@ -114,7 +111,7 @@ metadata:
   name: vault-token
   namespace: tools
 data:
-  token: ${base64encode(var.vault_token)}
+  token: ${base64encode(var.token)}
 ---
 apiVersion: external-secrets.io/v1
 kind: ClusterSecretStore
