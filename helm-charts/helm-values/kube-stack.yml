@@ -1,6 +1,12 @@
 prometheus:
+  enabled: true
   ingress:
     enabled: true
     ingressClassName: "nginx"
     hosts:
       - prometheus-${environment}.sdevops09.shop
+  prometheusSpec:
+    replicas: 1
+
+alertmanager:
+  enabled: true

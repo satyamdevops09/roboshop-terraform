@@ -150,8 +150,8 @@ resource "helm_release" "prometheus" {
   namespace  = "tools"
   create_namespace = true
   timeout           = 900
-  wait              = false
-  wait_for_jobs     = false
+  wait              = true
+  wait_for_jobs     = true
   cleanup_on_fail   = true
   values = [
     templatefile("${path.module}/helm-values/kube-stack.yml", {
