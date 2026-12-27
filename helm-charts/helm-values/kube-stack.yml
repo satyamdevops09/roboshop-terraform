@@ -9,9 +9,12 @@ prometheus:
     additionalScrapeConfigs:
      - job_name: 'ec2_instances'
        ec2_sd_configs:
-       - region: us-east-1                
+       - region: us-east-1
+        #  port: 9100  
+
        filters:
-           - "tag:monitor=true"
+           - name: "tag:monitoring"
+             values: ["true", "yes"]
     relabel_configs:
       - source_labels: [__meta_ec2_instance_id]
         target_label: instance_id
