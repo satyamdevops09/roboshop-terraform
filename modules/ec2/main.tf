@@ -11,7 +11,7 @@ resource "aws_instance" "instances" {
 
   tags = {
     Name = local.tagName
-    monmitoring = "true"
+    monitoring = "true"
   }
 }
 
