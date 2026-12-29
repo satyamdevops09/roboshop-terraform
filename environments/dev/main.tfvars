@@ -80,8 +80,16 @@ eks= {
     subnet_ids = ["subnet-0140cdff0ddb3d2bf","subnet-0f57d136113c7abae"]
     node_groups ={
       one = {
+        min_node = 1
+        max_node = 10
+        instance_type = "t3.xlarge"
+        capacity_type = "SPOT"     
+      }
+      one = {
         min_node = 2
-        max_node = 10     
+        max_node = 10
+        instance_type = "t3.medium"
+        capacity_type = "ON_DEMAND"     
       }
     }
     access={
