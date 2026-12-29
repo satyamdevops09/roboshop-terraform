@@ -2,6 +2,9 @@ controller:
   service:
     annotations:
        service.beta.kubernetes.io/aws-load-balancer-type: "nlb"
-
-metrics:
-  enabled: true
+  metrics:
+    enabled: true
+    serviceMonitor:
+      enabled: true
+      additionalLabels:
+        release: kube-prometheus-stack
