@@ -9,7 +9,7 @@ prometheus:
     additionalScrapeConfigs:
       - job_name: ingress
         static_configs:
-         - targets: ['ingress-nginx-controller-metrics :10254']
+         - targets: ['ingress-nginx-controller-metrics.tools.svc.cluster.local:10254']
 
       - job_name: ec2_instances
         ec2_sd_configs:
