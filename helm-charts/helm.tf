@@ -178,6 +178,10 @@ resource "helm_release" "cluster-autoscaler" {
 
   set = [
     {
+      name  = "image.tag"
+      value = "v1.33.0"
+    },
+    {
       name  = "autoDiscovery.clusterName"
       value = var.env
     },
