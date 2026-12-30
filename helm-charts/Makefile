@@ -10,12 +10,10 @@ dev-init: ## Dev init
 	terraform init -backend-config=./environments/dev/state.tfvars
 
 dev-plan: ## Dev plan
-	terraform plan -var-file=./environments/dev/main.tfvars
+	terraform plan -var-file=./environments/dev/main.tfvars -var token=$(token)
 
 
 dev-apply: dev-init ## Dev apply
-	terraform apply -target='module.eks["main"].aws_eks_cluster.main' -target='module.eks["main"].aws_eks_access_entry.access' -target='module.eks["main"].aws_eks_access_policy_association.main' -var-file=./environments/dev/main.tfvars -auto-approve -var token=$(token)
-	aws eks update-kubeconfig --name dev --region us-east-1
 	terraform apply -var-file=./environments/dev/main.tfvars -auto-approve -var token=$(token)
 
 dev-destroy: dev-init ## Dev destroy

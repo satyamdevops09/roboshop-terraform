@@ -159,3 +159,34 @@ resource "helm_release" "prometheus" {
     })
   ]
 }
+
+# # Cluster Autoscaler
+# resource "helm_release" "cluster-autoscaler" {
+#   depends_on = [
+#     null_resource.kubeconfig
+#   ]
+
+#   name             = "cluster-autoscaler"
+#   repository       = "https://kubernetes.github.io/autoscaler"
+#   chart            = "cluster-autoscaler"
+#   namespace        = "tools"
+#   create_namespace = true
+#   upgrade_install  = true
+#   wait             = false
+#   timeout          = 300
+
+#   set = [
+#     {
+#       name  = "autoDiscovery.clusterName"
+#       value = var.env
+#     },
+#     {
+#       name  = "awsRegion"
+#       value = "us-east-1"
+#     },
+#     {
+#       name  = "cloudProvider"
+#       value = "aws"
+#     }
+#   ]
+# }
