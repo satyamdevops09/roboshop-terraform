@@ -105,6 +105,12 @@ eks= {
       }
     }
      addons = {
+       "kube-proxy" = {
+         config = {}
+       }
+       "coredns" = {
+         config = {}
+       }
        "vpc-cni" = {
          config = {
            "enableNetworkPolicy" : "true",
