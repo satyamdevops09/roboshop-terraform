@@ -160,6 +160,23 @@ resource "helm_release" "prometheus" {
   ]
 }
 
+resource "null_resource" "prometheus_custom_resource_cleanup" {
+  depends_on = [helm_release.prometheus]
+
+  triggers = {
+    release_id = helm_release.prometheus.id
+  }
+
+  provisioner "local-exec" {
+    when    = destroy
+    command = <<-EOT
+      set -e
+      kubectl delete prometheus kube-prometheus-stack-prometheus -n tools --ignore-not-found --wait=true --timeout=10m
+      kubectl delete alertmanager kube-prometheus-stack-alertmanager -n tools --ignore-not-found --wait=true --timeout=10m
+    EOT
+  }
+}
+
 # # Cluster Autoscaler
 resource "helm_release" "cluster-autoscaler" {
   depends_on = [
