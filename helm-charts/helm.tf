@@ -92,7 +92,7 @@ resource "helm_release" "external-secrets" {
   namespace  = "tools"
   create_namespace = true
   upgrade_install = true
-  wait             = true
+  wait             = false
   wait_for_jobs    = false
   timeout          = 300
 
