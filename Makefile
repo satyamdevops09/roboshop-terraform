@@ -14,8 +14,26 @@ dev-plan: ## Dev plan
 
 
 dev-apply: dev-init ## Dev apply
-	terraform apply -target='module.eks["main"].aws_eks_cluster.main' -target='module.eks["main"].aws_eks_access_entry.access' -target='module.eks["main"].aws_eks_access_policy_association.main' -var-file=./environments/dev/main.tfvars -auto-approve -var token=$(token)
+	terraform apply -target='module.eks["main"].aws_eks_cluster.main' -var-file=./environments/dev/main.tfvars -auto-approve -var token=$(token)
 	aws eks update-kubeconfig --name dev --region us-east-1
+	@for entry in workstation github-runner; do \
+		case $$entry in \
+			workstation) principal='arn:aws:iam::479363499437:role/workstation-role' ;; \
+			github-runner) principal='arn:aws:iam::479363499437:role/github-runner-ec2-role' ;; \
+		esac; \
+		if aws eks describe-access-entry --cluster-name dev --principal-arn "$$principal" >/dev/null 2>&1; then \
+			if ! terraform state list | grep -Fxq "module.eks[\"main\"].aws_eks_access_entry.access[\"$$entry\"]"; then \
+				terraform import -var-file=./environments/dev/main.tfvars -var token=$(token) "module.eks[\"main\"].aws_eks_access_entry.access[\"$$entry\"]" "dev:$$principal" || exit 1; \
+			fi; \
+			policy='arn:aws:eks::aws:cluster-access-policy/AmazonEKSClusterAdminPolicy'; \
+			if aws eks list-associated-access-policies --cluster-name dev --principal-arn "$$principal" --query "associatedAccessPolicies[?policyArn=='$$policy'].policyArn" --output text | grep -q "$$policy"; then \
+				if ! terraform state list | grep -Fxq "module.eks[\"main\"].aws_eks_access_policy_association.main[\"$$entry\"]"; then \
+					terraform import -var-file=./environments/dev/main.tfvars -var token=$(token) "module.eks[\"main\"].aws_eks_access_policy_association.main[\"$$entry\"]" "dev#$$principal#$$policy" || exit 1; \
+				fi; \
+			fi; \
+		fi; \
+	done
+	terraform apply -target='module.eks["main"].aws_eks_access_entry.access' -target='module.eks["main"].aws_eks_access_policy_association.main' -var-file=./environments/dev/main.tfvars -auto-approve -var token=$(token)
 	terraform apply -var-file=./environments/dev/main.tfvars -auto-approve -var token=$(token)
 
 dev-destroy: dev-init ## Dev destroy
