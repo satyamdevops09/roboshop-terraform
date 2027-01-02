@@ -12,7 +12,7 @@ prometheus:
          - targets: ['ingress-nginx-controller-metrics.tools.svc.cluster.local:10254']
 
       - job_name: ec2_instances
-        screape_interval: 10s
+        scrape_interval: 10s
         ec2_sd_configs:
           - region: us-east-1
             port: 9100
